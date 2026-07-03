@@ -3,6 +3,7 @@ package com.skillnest.cynthia.modelos;
 import java.util.Date;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import jakarta.persistence.Entity;
@@ -32,7 +33,8 @@ public class Curso {
 	
 	@DateTimeFormat(pattern="yyyy-MM-dd")
 	private Date updatedAt;
-	
+
+	@JsonManagedReference(value="cursos-json") //Si se muestren los objetos usuario
 	@OneToMany(mappedBy="curso", fetch=FetchType.LAZY)
 	private List<Usuario> usuarios; //Todos los usuarios de un curso
 	

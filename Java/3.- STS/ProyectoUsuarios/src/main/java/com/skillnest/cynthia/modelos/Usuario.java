@@ -3,6 +3,7 @@ package com.skillnest.cynthia.modelos;
 import java.util.Date;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import jakarta.persistence.Column;
@@ -49,11 +50,13 @@ public class Usuario {
 	
 	@DateTimeFormat(pattern="yyyy-MM-dd")
 	private Date updatedAt;
-	
+
+	@JsonBackReference(value="cursos-json") //No quiero que se muestre esta info en el objeto
 	@ManyToOne(fetch=FetchType.LAZY)
 	@JoinColumn(name="curso_id") //Clave foránea
 	private Curso curso;
 	
+	@JsonBackReference(value="hobbies-json")
 	@ManyToMany(fetch=FetchType.LAZY)
 	@JoinTable(
 			name="usuarios_tienen_hobbies",
